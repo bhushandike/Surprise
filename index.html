@@ -1,0 +1,2775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140712" />
+  <meta name="description" content="A private romantic interactive surprise unlocked just for you." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>For You, Beautiful ✨</title>
+
+  <!-- Fonts: Refined Editorial Serif + Clean Mobile Sans + Mono (Creator Tools) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Zero-dependency QR Matrix Generator (for crisp PNG, Vector SVG & 4-Corner Print Split) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+
+  <style>
+    /* =========================================================================
+       ROMANTIC VELVET NOCTURNE DESIGN SYSTEM
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #0c060c;
+      --bg-plum: #1a0a1e;
+      --bg-burgundy: #300a1f;
+      --bg-rose-core: #49102c;
+
+      --ink-primary: #fff2f6;
+      --ink-soft: #ead0da;
+      --ink-muted: rgba(234, 208, 218, 0.68);
+      --gold-whisper: #f2cfa8;
+      --gold-line: rgba(242, 207, 168, 0.24);
+
+      --rose-glow: #e94e80;
+      --rose-bright: #ff7aa6;
+      --rose-deep: #9c1f49;
+
+      --surface-velvet: rgba(24, 9, 20, 0.62);
+      --surface-border: rgba(255, 196, 216, 0.16);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Deep Romantic Midnight Sky Backdrop */
+    .cosmos-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 10%, rgba(120, 26, 68, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 55% at 85% 85%, rgba(72, 24, 88, 0.38) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 15% 75%, rgba(112, 16, 48, 0.34) 0%, transparent 60%),
+        linear-gradient(165deg, #0d050c 0%, #190817 42%, #23091d 74%, #0b050b 100%);
+      pointer-events: none;
+    }
+
+    .cosmos-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 38%, rgba(6, 2, 7, 0.62) 100%);
+    }
+
+    /* Soft drifting bokeh orbs */
+    .bokeh-orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(60px);
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftOrb 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .bokeh-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 420px;
+      max-height: 420px;
+      top: -10%;
+      left: -10%;
+      background: #b52456;
+    }
+
+    .bokeh-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 460px;
+      max-height: 460px;
+      bottom: -14%;
+      right: -12%;
+      background: #5f2278;
+      animation-delay: -9s;
+      animation-duration: 28s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, -22px, 0) scale(1.12); }
+    }
+
+    /* Starfield Canvas */
+    #starfieldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ambient Floating Hearts Layer */
+    #floatingHeartsLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-heart {
+      position: absolute;
+      bottom: -48px;
+      opacity: 0;
+      color: var(--rose-bright);
+      filter: drop-shadow(0 0 8px rgba(233, 78, 128, 0.55));
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(var(--h-scale, 1));
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--h-opacity, 0.42);
+      }
+      78% {
+        opacity: var(--h-opacity, 0.36);
+      }
+      100% {
+        transform: translate3d(var(--h-drift, 24px), calc(-108vh), 0) rotate(var(--h-rot, 18deg)) scale(calc(var(--h-scale, 1) * 0.85));
+        opacity: 0;
+      }
+    }
+
+    /* Burst Sparkles & Celebration Particles */
+    #burstLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: particleBurst var(--p-dur, 1.1s) var(--ease-silk) forwards;
+    }
+
+    @keyframes particleBurst {
+      0% {
+        transform: translate3d(-50%, -50%, 0) scale(0.35) rotate(0deg);
+        opacity: 0;
+      }
+      16% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(calc(-50% + var(--p-dx)), calc(-50% + var(--p-dy)), 0) scale(var(--p-scale, 1)) rotate(var(--p-rot, 120deg));
+        opacity: 0;
+      }
+    }
+
+    /* Main App Stage */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(54px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    }
+
+    /* Top Minimal Header (Progress Hearts + Sound Toggle) */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(20, 8, 18, 0.56);
+      border: 1px solid rgba(255, 200, 220, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 0.6s var(--ease-silk), transform 0.6s var(--ease-silk);
+    }
+
+    .progress-pill.is-hidden {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    .progress-heart {
+      width: 15px;
+      height: 15px;
+      color: rgba(255, 190, 212, 0.25);
+      transition: color 0.5s var(--ease-silk), transform 0.5s var(--ease-spring), filter 0.5s ease;
+    }
+
+    .progress-heart.is-active {
+      color: #ff6b9b;
+      filter: drop-shadow(0 0 8px rgba(255, 107, 155, 0.85));
+      transform: scale(1.16);
+    }
+
+    .progress-heart.is-done {
+      color: var(--gold-whisper);
+      filter: drop-shadow(0 0 7px rgba(242, 207, 168, 0.72));
+    }
+
+    .progress-label {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      text-transform: uppercase;
+    }
+
+    .sound-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 200, 220, 0.18);
+      background: rgba(20, 8, 18, 0.48);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .sound-btn:hover {
+      border-color: rgba(242, 207, 168, 0.45);
+      color: var(--ink-primary);
+    }
+
+    .sound-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Velvet Letter Card Container */
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(35, 12, 28, 0.72) 0%, rgba(18, 7, 17, 0.80) 100%);
+      border: 1px solid var(--surface-border);
+      box-shadow:
+        0 32px 80px -24px rgba(0, 0, 0, 0.82),
+        0 0 60px -20px rgba(233, 78, 128, 0.26),
+        inset 0 1px 0 rgba(255, 232, 240, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: clamp(32px, 7vw, 48px) clamp(22px, 6vw, 42px);
+      text-align: center;
+      transition: max-width 0.7s var(--ease-silk), padding 0.6s var(--ease-silk);
+    }
+
+    .letter-card.is-wide {
+      max-width: 680px;
+    }
+
+    /* Delicate Corner Hairline Ornaments */
+    .letter-card::before,
+    .letter-card::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      opacity: 0.45;
+      border-color: var(--gold-whisper);
+    }
+    .letter-card::before {
+      top: 14px;
+      left: 14px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+      border-top-left-radius: 10px;
+    }
+    .letter-card::after {
+      bottom: 14px;
+      right: 14px;
+      border-bottom: 1px solid;
+      border-right: 1px solid;
+      border-bottom-right-radius: 10px;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.65s var(--ease-silk), transform 0.65s var(--ease-silk);
+    }
+
+    .screen.is-active {
+      display: block;
+    }
+
+    .screen.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .screen.is-exiting {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.985);
+      transition: opacity 0.42s ease, transform 0.42s ease;
+    }
+
+    /* Staggered entrance inside active screen */
+    .screen .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s var(--ease-silk), transform 0.7s var(--ease-silk);
+    }
+    .screen.is-visible .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .screen.is-visible .reveal-item.d1 { transition-delay: 0.08s; }
+    .screen.is-visible .reveal-item.d2 { transition-delay: 0.22s; }
+    .screen.is-visible .reveal-item.d3 { transition-delay: 0.36s; }
+    .screen.is-visible .reveal-item.d4 { transition-delay: 0.50s; }
+
+    /* Typography Helpers */
+    .eyebrow-whisper {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-whisper);
+      opacity: 0.85;
+    }
+
+    .romantic-heading {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      text-shadow: 0 2px 24px rgba(233, 78, 128, 0.28);
+    }
+
+    .romantic-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.32rem, 4.8vw, 1.68rem);
+      line-height: 1.42;
+      color: var(--ink-soft);
+    }
+
+    .romantic-body {
+      font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+      line-height: 1.68;
+      color: var(--ink-muted);
+      font-weight: 300;
+    }
+
+    /* Hairline Divider with Center Diamond */
+    .silk-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px auto;
+      width: 66%;
+      max-width: 240px;
+    }
+    .silk-divider::before,
+    .silk-divider::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    }
+    .silk-divider span {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--gold-whisper);
+      transform: rotate(45deg);
+      opacity: 0.72;
+      box-shadow: 0 0 10px rgba(242, 207, 168, 0.6);
+    }
+
+    /* Glowing Emblem Heart */
+    .glow-heart-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+    }
+    .glow-heart-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 107, 155, 0.42) 0%, rgba(233, 78, 128, 0.1) 52%, transparent 72%);
+      animation: pulseHalo 2.9s ease-in-out infinite;
+    }
+    .glow-heart-svg {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      color: #ff77a3;
+      filter: drop-shadow(0 0 16px rgba(255, 92, 146, 0.85));
+      animation: gentleBeat 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.11); }
+      28% { transform: scale(1.01); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+
+    /* Glowing Primary Romantic Button */
+    .btn-romantic {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 14px 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 212, 226, 0.36);
+      background: linear-gradient(135deg, #d83b72 0%, #a51e50 52%, #7c1847 100%);
+      color: #fff8fa;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        0 12px 32px -8px rgba(233, 78, 128, 0.65),
+        0 0 0 0 rgba(255, 122, 166, 0.38),
+        inset 0 1px 0 rgba(255, 232, 240, 0.38);
+      transition:
+        transform 0.32s var(--ease-spring),
+        box-shadow 0.32s ease,
+        padding 0.35s var(--ease-spring),
+        font-size 0.35s var(--ease-spring),
+        background 0.3s ease;
+    }
+
+    .btn-romantic::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+      transform: translateX(-115%);
+      transition: transform 0.75s var(--ease-silk);
+    }
+
+    .btn-romantic:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 38px -6px rgba(233, 78, 128, 0.8),
+        0 0 28px rgba(255, 122, 166, 0.36),
+        inset 0 1px 0 rgba(255, 240, 245, 0.5);
+    }
+    .btn-romantic:hover::before {
+      transform: translateX(115%);
+    }
+    .btn-romantic:active {
+      transform: scale(0.96);
+    }
+    .btn-romantic:focus-visible {
+      outline: 2px solid var(--gold-whisper);
+      outline-offset: 4px;
+    }
+
+    /* Subtle Glow Pulse for Welcome CTA */
+    .btn-pulse {
+      animation: softGlowPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes softGlowPulse {
+      0%, 100% {
+        box-shadow:
+          0 12px 30px -8px rgba(233, 78, 128, 0.62),
+          0 0 0 0 rgba(255, 122, 166, 0.28),
+          inset 0 1px 0 rgba(255, 232, 240, 0.38);
+      }
+      50% {
+        box-shadow:
+          0 14px 36px -6px rgba(233, 78, 128, 0.82),
+          0 0 0 10px rgba(255, 122, 166, 0),
+          inset 0 1px 0 rgba(255, 240, 245, 0.48);
+      }
+    }
+
+    /* Secondary "NO" Button */
+    .btn-no {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 204, 222, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transform-origin: center;
+      transition:
+        transform 0.42s var(--ease-spring),
+        opacity 0.38s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        padding 0.35s var(--ease-spring),
+        margin 0.35s var(--ease-silk);
+    }
+    .btn-no:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 204, 222, 0.44);
+    }
+    .btn-no:active {
+      transform: scale(0.92);
+    }
+    .btn-no.is-gone {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      pointer-events: none;
+    }
+
+    /* Memory Text Input */
+    .memory-input {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(12, 5, 12, 0.56);
+      border: 1px solid rgba(255, 198, 218, 0.24);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 1.04rem;
+      text-align: center;
+      letter-spacing: 0.02em;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .memory-input::placeholder {
+      color: rgba(234, 208, 218, 0.42);
+      font-size: 0.93rem;
+    }
+    .memory-input:focus {
+      border-color: rgba(255, 146, 184, 0.72);
+      background: rgba(18, 7, 17, 0.76);
+      box-shadow: 0 0 0 4px rgba(233, 78, 128, 0.16), 0 0 24px rgba(233, 78, 128, 0.18);
+    }
+    .memory-input.is-error {
+      border-color: rgba(255, 118, 146, 0.88);
+      box-shadow: 0 0 0 4px rgba(255, 92, 128, 0.2);
+    }
+    .memory-input.is-success {
+      border-color: rgba(242, 207, 168, 0.9);
+      box-shadow: 0 0 0 4px rgba(242, 207, 168, 0.22), 0 0 26px rgba(242, 207, 168, 0.26);
+    }
+
+    /* Feedback Message Area (reserved height so card doesn't jump jarringly) */
+    .feedback-slot {
+      min-height: 28px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: #ffb8cd;
+      transition: opacity 0.28s ease, transform 0.28s var(--ease-silk);
+    }
+    .feedback-slot.is-success {
+      color: var(--gold-whisper);
+      font-weight: 500;
+    }
+
+    /* Playful gentle shake on wrong answer */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-card {
+      animation: gentleShake 0.48s ease;
+    }
+
+    /* Final Question Button Arena (overflow-safe on 320px–430px phones) */
+    .choice-arena {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      margin-top: 26px;
+      min-height: 82px;
+      overflow: visible;
+    }
+
+    /* Gift Reveal Stage */
+    .reveal-stage {
+      padding: 18px 0 8px;
+    }
+
+    .orbital-heart-scene {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbital-ring {
+      position: absolute;
+      inset: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 207, 168, 0.28);
+      animation: spinSlow 14s linear infinite;
+    }
+    .orbital-ring::after {
+      content: '';
+      position: absolute;
+      top: -3.5px;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      border-radius: 999px;
+      background: var(--gold-whisper);
+      box-shadow: 0 0 12px var(--gold-whisper);
+    }
+    .orbital-ring-2 {
+      inset: 22px;
+      border-color: rgba(255, 122, 166, 0.24);
+      animation-direction: reverse;
+      animation-duration: 10s;
+    }
+    .orbital-heart-glow {
+      position: absolute;
+      inset: 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 92, 146, 0.5) 0%, rgba(180, 32, 82, 0.16) 56%, transparent 75%);
+      animation: pulseHalo 2.2s ease-in-out infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Cinematic Video Wrapper */
+    .video-stage {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.9s var(--ease-silk), transform 0.9s var(--ease-silk);
+      display: none;
+      margin-top: 22px;
+    }
+    .video-stage.is-active {
+      display: block;
+    }
+    .video-stage.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1b0717 0%, #0d040c 100%);
+      border: 1px solid rgba(242, 207, 168, 0.34);
+      box-shadow:
+        0 24px 60px -18px rgba(0, 0, 0, 0.85),
+        0 0 42px -12px rgba(233, 78, 128, 0.36),
+        inset 0 0 0 1px rgba(255, 224, 236, 0.08);
+    }
+    .video-frame video,
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #080308;
+      border: 0;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(233, 78, 128, 0.22) 0%, transparent 62%),
+        linear-gradient(160deg, rgba(36, 11, 28, 0.94) 0%, rgba(14, 5, 13, 0.98) 100%);
+    }
+
+    /* Discreet Bottom Creator Trigger (won't spoil her surprise) */
+    .creator-whisper {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(18, 7, 16, 0.42);
+      border: 1px solid rgba(255, 210, 226, 0.14);
+      color: rgba(234, 208, 218, 0.42);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.25s ease, color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .creator-whisper:hover {
+      color: var(--ink-primary);
+      border-color: rgba(242, 207, 168, 0.45);
+      background: rgba(34, 12, 28, 0.85);
+    }
+
+    /* =========================================================================
+       CREATOR STUDIO MODAL (QR Generator, 4-Corner Print, Tests & Deploy Guide)
+       ========================================================================= */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 2, 7, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .studio-backdrop.is-open {
+      display: flex;
+    }
+
+    .studio-panel {
+      width: 100%;
+      max-width: 920px;
+      margin: 12px auto 36px;
+      border-radius: 22px;
+      background: #140b15;
+      border: 1px solid rgba(242, 207, 168, 0.22);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+      color: #f6eaef;
+      overflow: hidden;
+    }
+
+    .studio-tab {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(246, 234, 239, 0.65);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .studio-tab:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .studio-tab.is-active {
+      color: #1c0814;
+      background: #f2cfa8;
+      border-color: #f2cfa8;
+    }
+
+    .studio-pane { display: none; }
+    .studio-pane.is-active { display: block; }
+
+    .studio-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(242, 207, 168, 0.3);
+      background: rgba(242, 207, 168, 0.12);
+      color: #f7dfc3;
+      transition: all 0.2s ease;
+    }
+    .studio-btn:hover {
+      background: rgba(242, 207, 168, 0.22);
+    }
+    .studio-btn-primary {
+      background: #d93f75;
+      border-color: #ff80aa;
+      color: #fff;
+    }
+    .studio-btn-primary:hover {
+      background: #e64d83;
+    }
+
+    .studio-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #0c060d;
+      border: 1px solid rgba(255, 210, 226, 0.22);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .studio-input:focus {
+      border-color: #f2cfa8;
+    }
+
+    .qr-preview-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Interactive 4-Corner Split Assembly Stage */
+    .split-assembly-stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto;
+      background: #221524;
+      border: 1px dashed rgba(242, 207, 168, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      transition: gap 0.22s ease;
+    }
+    .split-quad-tile {
+      position: relative;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+    }
+    .split-quad-tile canvas {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      display: block;
+    }
+    .quad-badge {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #6b2441;
+      background: rgba(255, 240, 245, 0.92);
+      padding: 1px 4px;
+      border-radius: 3px;
+      pointer-events: none;
+      opacity: var(--badge-opacity, 1);
+      transition: opacity 0.2s ease;
+    }
+    .quad-badge.tl { top: 2px; left: 2px; }
+    .quad-badge.tr { top: 2px; right: 2px; }
+    .quad-badge.bl { bottom: 2px; left: 2px; }
+    .quad-badge.br { bottom: 2px; right: 2px; }
+
+    /* Print-Only 4-Corner Letter Template Sheet */
+    #printSheet {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        overflow: visible !important;
+      }
+      .cosmos-bg,
+      .cosmos-vignette,
+      .bokeh-orb,
+      #starfieldCanvas,
+      #floatingHeartsLayer,
+      #burstLayer,
+      .top-bar,
+      .app-shell,
+      .creator-whisper,
+      .studio-backdrop {
+        display: none !important;
+      }
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        color: #111111;
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      }
+      .print-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18mm 18mm;
+        margin: 10mm auto 0;
+        max-width: 170mm;
+      }
+      .print-cut-card {
+        padding: 4mm;
+        text-align: center;
+        break-inside: avoid;
+      }
+      .print-crop-box {
+        display: inline-block;
+        padding: 0;
+        margin: 0 auto;
+        border: 0.5pt dashed #888888;
+        line-height: 0;
+        background: #ffffff;
+      }
+      .print-cut-card canvas {
+        display: block;
+        image-rendering: pixelated;
+      }
+      .print-cut-label {
+        font-family: monospace;
+        font-size: 8.5pt;
+        margin-top: 3mm;
+        color: #222222;
+      }
+      .print-cut-sub {
+        font-size: 7.5pt;
+        color: #555555;
+        margin-top: 1mm;
+      }
+      .print-assembled-ref {
+        margin: 12mm auto 0;
+        text-align: center;
+        border-top: 0.6pt solid #cccccc;
+        padding-top: 6mm;
+      }
+      .print-assembled-ref canvas {
+        width: 38mm;
+        height: 38mm;
+        display: inline-block;
+        image-rendering: pixelated;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Small phone refinements */
+    @media (max-width: 380px) {
+      .letter-card {
+        padding: 26px 18px;
+        border-radius: 22px;
+      }
+      .romantic-heading {
+        font-size: 1.85rem;
+      }
+      .choice-arena {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Midnight Atmosphere -->
+  <div class="cosmos-bg" aria-hidden="true"></div>
+  <div class="bokeh-orb bokeh-1" aria-hidden="true"></div>
+  <div class="bokeh-orb bokeh-2" aria-hidden="true"></div>
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <div id="floatingHeartsLayer" aria-hidden="true"></div>
+  <div class="cosmos-vignette" aria-hidden="true"></div>
+  <div id="burstLayer" aria-hidden="true"></div>
+
+  <!-- Top Minimal Bar: Progress Indicator + Optional Chime Audio Toggle -->
+  <header class="top-bar" role="banner">
+    <div id="progressPill" class="progress-pill is-hidden" aria-label="Progress">
+      <div class="flex items-center gap-1.5" aria-hidden="true">
+        <svg class="progress-heart" data-step="1" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <svg class="progress-heart" data-step="2" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <svg class="progress-heart" data-step="3" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <span id="progressText" class="progress-label">1 / 3</span>
+    </div>
+
+    <button id="soundToggle" class="sound-btn" type="button" aria-label="Toggle subtle chime sounds" title="Toggle chimes">
+      <svg id="soundIconOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="soundIconOff" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Romantic Experience Stage -->
+  <main class="app-shell">
+    <section id="letterCard" class="letter-card" aria-live="polite">
+
+      <!-- =================================================================
+           SCREEN 1: ROMANTIC WELCOME
+           ================================================================= -->
+      <div id="screenWelcome" class="screen is-active is-visible" data-screen="0">
+        <div class="reveal-item d1">
+          <div class="glow-heart-wrap" aria-hidden="true">
+            <div class="glow-heart-halo"></div>
+            <svg class="glow-heart-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <p class="eyebrow-whisper mb-3">A Midnight Letter</p>
+        </div>
+
+        <h1 class="romantic-heading reveal-item d2">
+          Hey beautiful ❤️
+        </h1>
+
+        <p class="romantic-sub mt-3 reveal-item d2">
+          Welcome to the wonderful nightt ✨
+        </p>
+
+        <div class="silk-divider reveal-item d3" aria-hidden="true"><span></span></div>
+
+        <p class="romantic-body mb-8 reveal-item d3">
+          Let's start with the last surprise...
+        </p>
+
+        <div class="reveal-item d4">
+          <button id="btnReady" type="button" class="btn-romantic btn-pulse">
+            <span>Ready? 💗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           SCREEN 2: QUESTION ONE (1 / 3)
+           ================================================================= -->
+      <div id="screenQ1" class="screen" data-screen="1">
+        <p class="eyebrow-whisper mb-3 reveal-item d1">Memory One</p>
+
+        <h2 class="romantic-sub reveal-item d1">
+          Let's see how good your memory is, beautiful 💕
+        </h2>
+
+        <p class="romantic-heading mt-4 mb-2 reveal-item d2" style="font-size: clamp(1.78rem, 6vw, 2.3rem);">
+          What's the best day we lived together?
+        </p>
+
+        <div class="silk-divider reveal-item d2" aria-hidden="true"><span></span></div>
+
+        <form id="formQ1" class="mt-4 reveal-item d3" novalidate autocomplete="off">
+          <label for="inputQ1" class="sr-only">Enter the date of the best day we lived together</label>
+          <input
+            id="inputQ1"
+            type="text"
+            class="memory-input"
+            inputmode="text"
+            placeholder="Type the date (e.g. DD Month YYYY)"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+          />
+
+          <div id="feedbackQ1" class="feedback-slot" role="status" aria-live="polite"></div>
+
+          <div class="mt-5">
+            <button id="btnSubmitQ1" type="submit" class="btn-romantic w-full sm:w-auto">
+              <span>Unlock Next Memory 💗</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- =================================================================
+           SCREEN 3: QUESTION TWO (2 / 3)
+           ================================================================= -->
+      <div id="screenQ2" class="screen" data-screen="2">
+        <p class="eyebrow-whisper mb-3 reveal-item d1">Memory Two</p>
+
+        <h2 class="romantic-sub reveal-item d1">
+          One more memory, sweetheart 💗
+        </h2>
+
+        <p class="romantic-heading mt-4 mb-2 reveal-item d2" style="font-size: clamp(1.85rem, 6.2vw, 2.38rem);">
+          When did we first talk?
+        </p>
+
+        <div class="silk-divider reveal-item d2" aria-hidden="true"><span></span></div>
+
+        <form id="formQ2" class="mt-4 reveal-item d3" novalidate autocomplete="off">
+          <label for="inputQ2" class="sr-only">Enter the date we first talked</label>
+          <input
+            id="inputQ2"
+            type="text"
+            class="memory-input"
+            inputmode="text"
+            placeholder="Type the date (e.g. DD Month YYYY)"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+          />
+
+          <div id="feedbackQ2" class="feedback-slot" role="status" aria-live="polite"></div>
+
+          <div class="mt-5">
+            <button id="btnSubmitQ2" type="submit" class="btn-romantic w-full sm:w-auto">
+              <span>Unlock Final Question ✨</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- =================================================================
+           SCREEN 4: THE FINAL QUESTION (3 / 3)
+           ================================================================= -->
+      <div id="screenFinal" class="screen" data-screen="3">
+        <p class="eyebrow-whisper mb-3 reveal-item d1">The Final Question</p>
+
+        <h2 class="romantic-sub reveal-item d1">
+          Okay, last question... ❤️
+        </h2>
+
+        <p class="romantic-heading mt-4 reveal-item d2" style="font-size: clamp(2.15rem, 7.6vw, 2.95rem);">
+          Do you love me? 🥹
+        </p>
+
+        <div class="silk-divider reveal-item d2" aria-hidden="true"><span></span></div>
+
+        <!-- Playful Persuasion Messages -->
+        <div id="noPromptWrap" class="min-h-[48px] flex flex-col items-center justify-center reveal-item d3" aria-live="polite">
+          <p id="noMessage" class="text-[0.98rem] font-medium text-[#ffbfd3] leading-relaxed transition-all duration-300"></p>
+          <p id="onlyYesMessage" class="text-[0.92rem] text-[#f2cfa8] mt-1.5 hidden leading-relaxed"></p>
+        </div>
+
+        <!-- Responsive Overflow-Safe Button Arena -->
+        <div id="choiceArena" class="choice-arena reveal-item d4">
+          <button id="btnYes" type="button" class="btn-romantic">
+            <span>YES ❤️</span>
+          </button>
+          <button id="btnNo" type="button" class="btn-no">
+            <span>NO 🙃</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           SCREEN 5: GIFT REVEAL -> VIDEO PLAYER
+           ================================================================= -->
+      <div id="screenGift" class="screen" data-screen="4">
+        <!-- Part A: Cinematic Heart & Sparkle Interlude -->
+        <div id="revealInterlude" class="reveal-stage">
+          <div class="orbital-heart-scene" aria-hidden="true">
+            <div class="orbital-heart-glow"></div>
+            <div class="orbital-ring"></div>
+            <div class="orbital-ring orbital-ring-2"></div>
+            <svg class="glow-heart-svg" style="width: 58px; height: 58px;" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+
+          <h2 class="romantic-heading reveal-item d1">
+            Yayyy! ❤️
+          </h2>
+          <p class="romantic-sub mt-3 reveal-item d2">
+            Here's your gift, beautiful... 🎁
+          </p>
+          <p class="romantic-body mt-2 reveal-item d3">
+            Made with love, just for you.
+          </p>
+        </div>
+
+        <!-- Part B: Video Gift Player (Revealed after cinematic pause) -->
+        <div id="videoStage" class="video-stage">
+          <div class="silk-divider" style="margin: 14px auto 20px;" aria-hidden="true"><span></span></div>
+
+          <div id="videoFrame" class="video-frame">
+            <!-- Dynamically populated by VideoController based on VIDEO_CONFIG -->
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <p class="text-xs tracking-[0.18em] uppercase text-[#f2cfa8]/80">
+              Forever yours ✨
+            </p>
+            <button id="btnReplay" type="button" class="text-xs underline underline-offset-4 text-[#ead0da]/60 hover:text-[#fff2f6] transition cursor-pointer bg-transparent border-0">
+              Replay from the beginning
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Discreet Creator Setup Trigger (subtle so it doesn't distract from her surprise) -->
+  <button id="openStudioBtn" type="button" class="creator-whisper" aria-label="Open Creator Setup, QR Generator and Deployment Guide">
+    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"></path>
+    </svg>
+    <span>Setup &amp; QR</span>
+  </button>
+
+  <!-- =========================================================================
+       CREATOR STUDIO & 4-CORNER QR WORKBENCH
+       (Never shown automatically unless clicked or ?setup=1 is in URL)
+       ========================================================================= -->
+  <div id="studioBackdrop" class="studio-backdrop" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="studio-panel">
+      <!-- Studio Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-white/10 bg-[#1b0e1c]">
+        <div>
+          <h2 id="studioTitle" class="text-lg font-semibold text-[#fff2f6] tracking-tight">
+            Creator Studio &amp; QR Workbench
+          </h2>
+          <p class="text-xs text-[#ead0da]/65 mt-0.5">
+            Hidden helper for video setup, high-res QR export, 4-corner print sheet, testing &amp; free 24/7 deployment.
+          </p>
+        </div>
+        <button id="closeStudioBtn" type="button" class="studio-btn">Close ✕</button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex items-center gap-2 px-6 py-3 border-b border-white/10 overflow-x-auto bg-[#160b17]">
+        <button type="button" class="studio-tab is-active" data-tab="qr">QR &amp; 4-Corner Split</button>
+        <button type="button" class="studio-tab" data-tab="video">Video Setup</button>
+        <button type="button" class="studio-tab" data-tab="tests">Tests &amp; Checklist</button>
+        <button type="button" class="studio-tab" data-tab="deploy">Step-by-Step Deploy</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="p-6 space-y-6">
+
+        <!-- TAB 1: QR GENERATOR & 4-CORNER SPLIT DESIGNER -->
+        <div class="studio-pane is-active" data-pane="qr">
+          <div class="grid md:grid-cols-2 gap-6 items-start">
+            <!-- Left: Config + Complete QR -->
+            <div class="space-y-4">
+              <div>
+                <label for="qrUrlInput" class="block text-xs uppercase tracking-wider text-[#f2cfa8] mb-1.5">
+                  Final Deployed Website URL
+                </label>
+                <input id="qrUrlInput" type="url" class="studio-input" placeholder="https://your-name.github.io/surprise/" />
+                <p id="qrUrlWarning" class="text-xs text-amber-300/90 mt-1.5 hidden"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="text-xs text-[#ead0da]/80 flex items-center gap-2">
+                  <span>Error Correction:</span>
+                  <select id="qrEccSelect" class="studio-input w-auto py-1.5 px-2.5">
+                    <option value="H" selected>H (30% — Best for 4-corner print)</option>
+                    <option value="Q">Q (25%)</option>
+                    <option value="M">M (15%)</option>
+                  </select>
+                </label>
+                <button id="btnGenerateQr" type="button" class="studio-btn studio-btn-primary">
+                  Regenerate QR
+                </button>
+              </div>
+
+              <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 text-center space-y-4">
+                <p class="text-xs uppercase tracking-widest text-[#ead0da]/70">Complete QR Code</p>
+                <div>
+                  <div class="qr-preview-box">
+                    <canvas id="qrFullCanvas" width="240" height="240" style="width: 196px; height: 196px; image-rendering: pixelated;"></canvas>
+                  </div>
+                </div>
+                <p id="qrMatrixMeta" class="text-[11px] font-mono text-[#ead0da]/60"></p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                  <button id="btnDownloadFullPng" type="button" class="studio-btn studio-btn-primary">
+                    Download PNG (2048px)
+                  </button>
+                  <button id="btnDownloadFullSvg" type="button" class="studio-btn">
+                    Download Vector SVG
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: 4-Corner Split Assembly Designer -->
+            <div class="space-y-4">
+              <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs uppercase tracking-widest text-[#f2cfa8]">4-Corner Split Letter Design</p>
+                    <p class="text-xs text-[#ead0da]/65 mt-0.5">Divided on exact module boundaries with quiet zones intact.</p>
+                  </div>
+                </div>
+
+                <!-- Interactive Join/Separate Preview -->
+                <div id="splitAssemblyStage" class="split-assembly-stage" style="gap: 12px;">
+                  <div class="split-quad-tile">
+                    <canvas id="quadCanvasTL"></canvas>
+                    <span class="quad-badge tl">1 · TL</span>
+                  </div>
+                  <div class="split-quad-tile">
+                    <canvas id="quadCanvasTR"></canvas>
+                    <span class="quad-badge tr">2 · TR</span>
+                  </div>
+                  <div class="split-quad-tile">
+                    <canvas id="quadCanvasBL"></canvas>
+                    <span class="quad-badge bl">3 · BL</span>
+                  </div>
+                  <div class="split-quad-tile">
+                    <canvas id="quadCanvasBR"></canvas>
+                    <span class="quad-badge br">4 · BR</span>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] text-[#ead0da]/75">
+                    <span>Joined (Test Scan Here!)</span>
+                    <span>Letter Corners Apart</span>
+                  </div>
+                  <input id="splitGapSlider" type="range" min="0" max="20" value="12" class="w-full accent-[#e94e80]" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="btnDlQuadTL" type="button" class="studio-btn text-xs">1. Top-Left PNG</button>
+                  <button id="btnDlQuadTR" type="button" class="studio-btn text-xs">2. Top-Right PNG</button>
+                  <button id="btnDlQuadBL" type="button" class="studio-btn text-xs">3. Bottom-Left PNG</button>
+                  <button id="btnDlQuadBR" type="button" class="studio-btn text-xs">4. Bottom-Right PNG</button>
+                </div>
+
+                <button id="btnPrintSheet" type="button" class="studio-btn studio-btn-primary w-full">
+                  Print 4-Corner Letter Sheet (A4 / Letter)
+                </button>
+
+                <p class="text-[11px] text-[#ead0da]/65 leading-relaxed">
+                  <strong>Crucial physical print rule:</strong> Print at <strong>100% scale</strong> on matte white paper (no glossy glare). Cut accurately along the <strong>inner</strong> edge lines so the 4 white squares butt together with <strong>0 mm gap</strong> and zero overlap. Always scan the assembled folded letter with two different phones before mailing or gifting!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="qrOfflineNotice" class="hidden text-xs text-rose-200 bg-rose-950/60 border border-rose-500/30 rounded-xl p-4">
+            The QR library (<code>qrcode-generator</code> via jsDelivr CDN) could not load right now — likely offline or blocked by a browser extension. Connect to the internet and reload, and the QR generator will appear immediately.
+          </div>
+        </div>
+
+        <!-- TAB 2: VIDEO INTEGRATION & LIVE PREVIEW -->
+        <div class="studio-pane" data-pane="video">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 space-y-3">
+                <h3 class="text-sm font-semibold text-[#f2cfa8]">Current Video Configuration</h3>
+                <p id="videoStatusBadge" class="text-xs font-mono text-[#ead0da]/80 bg-black/40 border border-white/10 rounded-lg p-3"></p>
+                <p class="text-xs text-[#ead0da]/70 leading-relaxed">
+                  Right now the website runs gracefully even without a video file. On Screen 5 it displays a romantic <em>&ldquo;Gift video coming soon&rdquo;</em> keepsake frame.
+                </p>
+              </div>
+
+              <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 space-y-3">
+                <h3 class="text-sm font-semibold text-[#f2cfa8]">Preview a Video Live (No Code Changes)</h3>
+                <label class="block text-xs text-[#ead0da]/75">
+                  Test with a local video file from your phone/computer:
+                  <input id="testLocalVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime" class="block w-full mt-2 text-xs text-[#ead0da]/75 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#d93f75] file:text-white file:cursor-pointer" />
+                </label>
+                <div class="pt-2 border-t border-white/10">
+                  <label class="block text-xs text-[#ead0da]/75 mb-1.5">
+                    Or paste a direct MP4 / YouTube / Vimeo URL to preview:
+                  </label>
+                  <div class="flex gap-2">
+                    <input id="testExternalVideoInput" type="url" class="studio-input" placeholder="https://res.cloudinary.com/.../surprise.mp4" />
+                    <button id="btnPreviewExternalVideo" type="button" class="studio-btn studio-btn-primary shrink-0">Test</button>
+                  </div>
+                </div>
+                <div class="flex gap-2 pt-1">
+                  <button id="btnJumpGiftPreview" type="button" class="studio-btn text-xs">Jump to Screen 5 Preview</button>
+                  <button id="btnClearPreviewVideo" type="button" class="studio-btn text-xs">Reset to Missing State</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 space-y-4">
+              <h3 class="text-sm font-semibold text-[#f2cfa8]">How to Add Your Final Video Later</h3>
+              <ol class="text-xs text-[#ead0da]/80 space-y-2.5 list-decimal list-inside leading-relaxed">
+                <li>
+                  <strong>Option A — Local file (small video &lt; 25 MB):</strong><br />
+                  Create folder <code>/assets/video/</code> next to <code>index.html</code> and save your MP4 as <code>surprise.mp4</code>. Re-upload/push. It will automatically appear on Screen 5 with zero code changes!
+                </li>
+                <li>
+                  <strong>Option B — Large HD video (Recommended &amp; Free):</strong><br />
+                  Upload to <strong>Cloudinary</strong> (direct MP4), <strong>YouTube (Unlisted)</strong>, <strong>Vimeo</strong>, <strong>Google Drive</strong> (Anyone with link), or <strong>Dropbox</strong>. Open <code>index.html</code>, find <code>VIDEO_CONFIG</code> near the top of <code>&lt;script&gt;</code>, and paste the link into <code>externalUrl</code>.
+                </li>
+              </ol>
+
+              <pre class="text-[11px] font-mono bg-black/50 border border-white/10 rounded-lg p-3 overflow-x-auto text-[#f7dfc3]">const VIDEO_CONFIG = {
+  localPath: './assets/video/surprise.mp4',
+  externalUrl: '', // Paste MP4 / YouTube / Vimeo URL
+  posterUrl: '',   // Optional cover image URL
+  title: 'Made With Love For You'
+};</pre>
+
+              <p class="text-[11px] text-[#ead0da]/60 leading-relaxed">
+                <strong>Honest privacy note:</strong> Client-side sites prevent accidental skipping through the UI, making it a magical interactive surprise, but they are not cryptographic security. For extra privacy on YouTube, choose <em>Unlisted</em> (never Public).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LIVE AUTOMATED TEST SUITE & CHECKLIST -->
+        <div class="studio-pane" data-pane="tests">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-semibold text-[#f2cfa8]">Automated Date Parser &amp; Guard Tests</h3>
+                <button id="btnRunTests" type="button" class="studio-btn studio-btn-primary text-xs">Re-run Tests</button>
+              </div>
+              <div id="automatedTestResults" class="space-y-1.5 text-xs font-mono max-h-[340px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 space-y-4">
+              <h3 class="text-sm font-semibold text-[#f2cfa8]">Pre-Gift Manual Verification Checklist</h3>
+              <p class="text-xs text-[#ead0da]/65">Saved automatically in your browser as you verify each real-world check:</p>
+              <div id="manualChecklist" class="space-y-2.5 text-xs text-[#ead0da]/85"></div>
+              <p class="text-[11px] text-[#ead0da]/55 pt-2 border-t border-white/10">
+                Note: Live server uptime, Android/iOS camera QR scanning, and physical cut-and-join paper scans must be verified manually after deployment.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: STEP-BY-STEP DEPLOYMENT GUIDE -->
+        <div class="studio-pane" data-pane="deploy">
+          <div class="space-y-5 text-xs text-[#ead0da]/85 leading-relaxed">
+            <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5">
+              <h3 class="text-sm font-semibold text-[#f2cfa8] mb-2">Recommended Project Folder Structure</h3>
+              <pre class="font-mono text-[11px] bg-black/50 rounded-lg p-3 text-[#f7dfc3] overflow-x-auto">romantic-qr-surprise/
+├── index.html              ← This complete website (HTML + CSS + JS)
+└── assets/
+    └── video/
+        └── surprise.mp4    ← Add your video later (optional if using externalUrl)</pre>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="bg-[#0e070f] border border-white/10 rounded-xl p-4 space-y-2">
+                <h4 class="text-sm font-semibold text-white">1. Netlify Drop (Easiest)</h4>
+                <p>No terminal or coding needed. Create a free Netlify account, drag your <code>romantic-qr-surprise</code> folder into <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>). Claim a custom permanent link like <code>our-wonderful-night.netlify.app</code>. Works 24/7 with your laptop off.</p>
+              </div>
+              <div class="bg-[#0e070f] border border-white/10 rounded-xl p-4 space-y-2">
+                <h4 class="text-sm font-semibold text-white">2. GitHub Pages (Free Forever)</h4>
+                <p>Create a public GitHub repo, upload <code>index.html</code> (and later <code>assets/video/surprise.mp4</code>). Go to <strong>Settings → Pages → Branch: main / root → Save</strong>. Live URL: <code>https://username.github.io/repo-name/</code>. Keep the URL unchanged when updating your video later!</p>
+              </div>
+              <div class="bg-[#0e070f] border border-white/10 rounded-xl p-4 space-y-2">
+                <h4 class="text-sm font-semibold text-white">3. Vercel (Fast Global CDN)</h4>
+                <p>Sign up free at <code>vercel.com</code>, import the GitHub repo (Framework Preset: <em>Other</em>, zero build command). Auto-deploys HTTPS in ~20 seconds and updates automatically whenever you push a new video.</p>
+              </div>
+            </div>
+
+            <div class="bg-[#0e070f] border border-white/10 rounded-xl p-5 space-y-2">
+              <h4 class="text-sm font-semibold text-[#f2cfa8]">End-to-End Physical Letter Workflow</h4>
+              <ol class="list-decimal list-inside space-y-1.5">
+                <li>Deploy your folder once to Netlify Drop, GitHub Pages, or Vercel and copy the live <code>https://...</code> URL.</li>
+                <li>Open <strong>Setup &amp; QR → QR &amp; 4-Corner Split</strong> inside this deployed page, paste your exact live HTTPS URL, and regenerate with Error Correction <strong>H (30%)</strong>.</li>
+                <li>Click <strong>Print 4-Corner Letter Sheet</strong> (or download the 4 corner PNGs). Print at 100% scale on matte paper.</li>
+                <li>Place pieces <strong>1 (TL)</strong>, <strong>2 (TR)</strong>, <strong>3 (BL)</strong>, <strong>4 (BR)</strong> at the four corners of your letter so folding/joining aligns them cleanly into one square QR.</li>
+                <li>Test-scan the actual physical folded letter from 2 different smartphones before gifting.</li>
+                <li>When you finish editing the video later, drop it into <code>/assets/video/surprise.mp4</code> or paste its Cloudinary/YouTube URL into <code>VIDEO_CONFIG</code> and redeploy — the <strong>exact same printed QR code keeps working forever</strong>!</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PRINT-ONLY 4-CORNER QR SHEET (Rendered strictly during window.print())
+       ========================================================================= -->
+  <div id="printSheet" aria-hidden="true">
+    <div style="text-align: center; border-bottom: 1pt solid #222; padding-bottom: 4mm;">
+      <h1 style="font-size: 16pt; margin: 0;">4-Corner Print-Ready QR Code Sheet</h1>
+      <p id="printSheetUrl" style="font-family: monospace; font-size: 9pt; margin: 2mm 0 1mm; color: #333;"></p>
+      <p style="font-size: 8.5pt; color: #555; margin: 0;">
+        Print at <strong>100% scale</strong> on matte white paper. Cut cleanly right along the white outer edges so sections 1–4 meet seamlessly with <strong>0 mm gap</strong>.
+      </p>
+    </div>
+
+    <div class="print-grid">
+      <div class="print-cut-card">
+        <div class="print-crop-box"><canvas id="printQuadTL"></canvas></div>
+        <div class="print-cut-label">SECTION 1 · TOP-LEFT (TL)</div>
+        <div class="print-cut-sub">Join RIGHT &amp; BOTTOM edges to 2 &amp; 3</div>
+      </div>
+      <div class="print-cut-card">
+        <div class="print-crop-box"><canvas id="printQuadTR"></canvas></div>
+        <div class="print-cut-label">SECTION 2 · TOP-RIGHT (TR)</div>
+        <div class="print-cut-sub">Join LEFT &amp; BOTTOM edges to 1 &amp; 4</div>
+      </div>
+      <div class="print-cut-card">
+        <div class="print-crop-box"><canvas id="printQuadBL"></canvas></div>
+        <div class="print-cut-label">SECTION 3 · BOTTOM-LEFT (BL)</div>
+        <div class="print-cut-sub">Join RIGHT &amp; TOP edges to 4 &amp; 1</div>
+      </div>
+      <div class="print-cut-card">
+        <div class="print-crop-box"><canvas id="printQuadBR"></canvas></div>
+        <div class="print-cut-label">SECTION 4 · BOTTOM-RIGHT (BR)</div>
+        <div class="print-cut-sub">Join LEFT &amp; TOP edges to 3 &amp; 2</div>
+      </div>
+    </div>
+
+    <div class="print-assembled-ref">
+      <p style="font-size: 8.5pt; color: #333; margin: 0 0 3mm;">
+        Assembled Reference Preview (Test-scan after printing &amp; joining pieces 1–4)
+      </p>
+      <canvas id="printFullRef"></canvas>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. EASY CUSTOMIZATION CONFIG (Change video or dates here anytime)
+         ======================================================================= */
+      const VIDEO_CONFIG = {
+        // Default local video file path (place your MP4 at /assets/video/surprise.mp4)
+        localPath: './assets/video/surprise.mp4',
+
+        // Optional external URL (overrides localPath if filled).
+        // Supports direct .mp4/.webm links (Cloudinary, Cloudflare R2, Bunny),
+        // YouTube (Unlisted), Vimeo (including unlisted hash links),
+        // Google Drive share links, and Dropbox links automatically!
+        externalUrl: '',
+
+        // Optional poster image URL shown before she taps play
+        posterUrl: '',
+
+        // Friendly title used on video accessibility labels
+        title: 'Your Surprise Gift Video'
+      };
+
+      const SURPRISE_CONFIG = {
+        q1Expected: { day: 8, month: 5, year: 2026 },      // 8 May 2026
+        q2Expected: { day: 10, month: 10, year: 2023 },    // 10 October 2023
+        noMessages: [
+          'Are you sure? 🥺',
+          'Think again, beautiful ❤️',
+          'My heart is breaking... 💔',
+          'One last chance? 🥹',
+          'Okay, I know your answer really... ❤️'
+        ],
+        onlyYesLine: 'Oops... looks like YES is the only option now 😌❤️'
+      };
+
+      /* =======================================================================
+         2. RUNTIME STATE (Strictly guards progression — no accidental skipping)
+         ======================================================================= */
+      const state = {
+        currentScreen: 0,      // 0=Welcome, 1=Q1, 2=Q2, 3=Final, 4=Gift
+        maxUnlockedScreen: 0,  // Increments only after valid answers / YES
+        isTransitioning: false,
+        noClickCount: 0,
+        soundEnabled: true,
+        audioCtx: null,
+        previewVideoOverride: null, // Used only inside Creator Studio tester
+        previewVideoObjectUrl: null,
+        qrInstance: null,
+        qrLastUrl: '',
+        giftRevealTimer: null
+      };
+
+      /* =======================================================================
+         3. OPTIONAL GENTLE WEB AUDIO CHIMES (Zero external MP3 dependency)
+         ======================================================================= */
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!state.audioCtx) {
+          try { state.audioCtx = new AudioCtx(); } catch (_) { return null; }
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume().catch(() => {});
+        }
+        return state.audioCtx;
+      }
+
+      function playChime(type) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const playNote = (freq, startOffset, dur, peak) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(peak, now + startOffset + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.02);
+        };
+
+        if (type === 'soft') {
+          playNote(523.25, 0, 0.55, 0.045);
+          playNote(659.25, 0.09, 0.65, 0.035);
+        } else if (type === 'success') {
+          playNote(523.25, 0, 0.5, 0.055);
+          playNote(659.25, 0.1, 0.55, 0.05);
+          playNote(783.99, 0.2, 0.85, 0.045);
+        } else if (type === 'gift') {
+          playNote(440.0, 0, 0.7, 0.045);
+          playNote(554.37, 0.12, 0.75, 0.045);
+          playNote(659.25, 0.24, 0.9, 0.045);
+          playNote(880.0, 0.38, 1.35, 0.05);
+        } else if (type === 'boop') {
+          playNote(310, 0, 0.16, 0.035);
+        }
+      }
+
+      /* =======================================================================
+         4. STARFIELD CANVAS + GENTLE FLOATING HEARTS + SPARKLE BURSTS
+         ======================================================================= */
+      function initStarfield() {
+        const canvas = document.getElementById('starfieldCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0;
+        let height = 0;
+        let stars = [];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(115, Math.max(48, Math.floor((width * height) / 11000)));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.45 + 0.35,
+            baseAlpha: Math.random() * 0.55 + 0.2,
+            speed: Math.random() * 0.0014 + 0.0005,
+            phase: Math.random() * Math.PI * 2,
+            warm: Math.random() > 0.72
+          }));
+        }
+
+        function draw(t) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const twinkle = prefersReduced ? 1 : (0.55 + 0.45 * Math.sin(t * s.speed * 10 + s.phase));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.warm
+              ? `rgba(255, 224, 200, ${(s.baseAlpha * twinkle).toFixed(3)})`
+              : `rgba(255, 232, 242, ${(s.baseAlpha * twinkle).toFixed(3)})`;
+            ctx.fill();
+          }
+          if (!prefersReduced) {
+            requestAnimationFrame(draw);
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        requestAnimationFrame(draw);
+      }
+
+      function initFloatingHearts() {
+        const layer = document.getElementById('floatingHeartsLayer');
+        if (!layer) return;
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        const heartSvg = '<svg viewBox="0 0 24 24" fill="currentColor" style="width:100%;height:100%;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        const count = window.innerWidth < 500 ? 10 : 14;
+
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'ambient-heart';
+          const size = Math.round(11 + Math.random() * 14);
+          el.style.width = size + 'px';
+          el.style.height = size + 'px';
+          el.style.left = (Math.random() * 94 + 3).toFixed(1) + '%';
+          el.style.animationDuration = (15 + Math.random() * 14).toFixed(1) + 's';
+          el.style.animationDelay = (-Math.random() * 24).toFixed(1) + 's';
+          el.style.setProperty('--h-drift', `${Math.round((Math.random() - 0.5) * 60)}px`);
+          el.style.setProperty('--h-rot', `${Math.round((Math.random() - 0.5) * 40)}deg`);
+          el.style.setProperty('--h-scale', (0.7 + Math.random() * 0.6).toFixed(2));
+          el.style.setProperty('--h-opacity', (0.14 + Math.random() * 0.24).toFixed(2));
+          el.style.color = i % 3 === 0 ? '#f2cfa8' : (i % 2 === 0 ? '#ff7aa6' : '#e34b7e');
+          el.innerHTML = heartSvg;
+          layer.appendChild(el);
+        }
+      }
+
+      function emitSparkleBurst(originEl, count = 22, big = false) {
+        const layer = document.getElementById('burstLayer');
+        if (!layer) return;
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        let cx = window.innerWidth / 2;
+        let cy = window.innerHeight / 2;
+        if (originEl && originEl.getBoundingClientRect) {
+          const r = originEl.getBoundingClientRect();
+          cx = r.left + r.width / 2;
+          cy = r.top + r.height / 2;
+        }
+
+        const glyphs = ['♥', '✦', '✨', '♥', '·'];
+        const colors = ['#ff7aa6', '#f2cfa8', '#ffb8d1', '#ff548b', '#fff0f5'];
+
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('span');
+          p.className = 'burst-particle';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const dist = (big ? 95 : 58) + Math.random() * (big ? 190 : 105);
+          p.textContent = glyphs[i % glyphs.length];
+          p.style.left = cx + 'px';
+          p.style.top = cy + 'px';
+          p.style.color = colors[i % colors.length];
+          p.style.fontSize = (big ? 14 : 11) + Math.random() * (big ? 14 : 9) + 'px';
+          p.style.textShadow = '0 0 10px currentColor';
+          p.style.setProperty('--p-dx', `${Math.round(Math.cos(angle) * dist)}px`);
+          p.style.setProperty('--p-dy', `${Math.round(Math.sin(angle) * dist - 28)}px`);
+          p.style.setProperty('--p-rot', `${Math.round((Math.random() - 0.5) * 200)}deg`);
+          p.style.setProperty('--p-scale', (0.75 + Math.random() * 0.7).toFixed(2));
+          p.style.setProperty('--p-dur', (0.85 + Math.random() * 0.75).toFixed(2) + 's');
+          layer.appendChild(p);
+          setTimeout(() => p.remove(), 1750);
+        }
+      }
+
+      /* =======================================================================
+         5. FLEXIBLE DATE NORMALIZATION & VALIDATION
+         ======================================================================= */
+      const MONTH_MAP = {
+        jan: 1, january: 1,
+        feb: 2, february: 2,
+        mar: 3, march: 3,
+        apr: 4, april: 4,
+        may: 5,
+        jun: 6, june: 6,
+        jul: 7, july: 7,
+        aug: 8, august: 8,
+        sep: 9, sept: 9, september: 9,
+        oct: 10, october: 10,
+        nov: 11, november: 11,
+        dec: 12, december: 12
+      };
+
+      function normalizeYear(y) {
+        if (y.length === 2) return 2000 + parseInt(y, 10);
+        return parseInt(y, 10);
+      }
+
+      function parseRomanticDate(rawInput) {
+        if (typeof rawInput !== 'string') return null;
+        const cleaned = rawInput
+          .trim()
+          .toLowerCase()
+          .replace(/\.+$/g, '')
+          .replace(/(\d+)(st|nd|rd|th)\b/g, '$1')
+          .replace(/,/g, ' ')
+          .replace(/\s+/g, ' ');
+
+        if (!cleaned) return null;
+
+        // 1) D Month YYYY / DD-Mon-YYYY / D/Month/YY / 8May2026
+        let m = cleaned.match(/^(\d{1,2})[\s/\-.]*([a-z]+)[\s/\-.]*(\d{2}|\d{4})$/);
+        if (m && MONTH_MAP[m[2]]) {
+          return {
+            day: parseInt(m[1], 10),
+            month: MONTH_MAP[m[2]],
+            year: normalizeYear(m[3])
+          };
+        }
+
+        // 2) Month D YYYY / Oct 10 2023
+        m = cleaned.match(/^([a-z]+)[\s/\-.]+(\d{1,2})[\s/\-.]+(\d{2}|\d{4})$/);
+        if (m && MONTH_MAP[m[1]]) {
+          return {
+            day: parseInt(m[2], 10),
+            month: MONTH_MAP[m[1]],
+            year: normalizeYear(m[3])
+          };
+        }
+
+        // 3) YYYY-MM-DD / YYYY/MM/DD / YYYY.MM.DD (ISO)
+        m = cleaned.match(/^(\d{4})[\s/\-.]+(\d{1,2})[\s/\-.]+(\d{1,2})$/);
+        if (m) {
+          return {
+            day: parseInt(m[3], 10),
+            month: parseInt(m[2], 10),
+            year: parseInt(m[1], 10)
+          };
+        }
+
+        // 4) DD/MM/YYYY / DD-MM-YYYY / DD.MM.YYYY / DD MM YY
+        m = cleaned.match(/^(\d{1,2})[\s/\-.]+(\d{1,2})[\s/\-.]+(\d{2}|\d{4})$/);
+        if (m) {
+          return {
+            day: parseInt(m[1], 10),
+            month: parseInt(m[2], 10),
+            year: normalizeYear(m[3])
+          };
+        }
+
+        return null;
+      }
+
+      function matchesExpectedDate(rawInput, expected) {
+        const parsed = parseRomanticDate(rawInput);
+        if (!parsed) return false;
+        return (
+          parsed.day === expected.day &&
+          parsed.month === expected.month &&
+          parsed.year === expected.year
+        );
+      }
+
+      /* =======================================================================
+         6. SCREEN NAVIGATION & ANTI-SKIP GUARDS
+         ======================================================================= */
+      const screenEls = [
+        document.getElementById('screenWelcome'),
+        document.getElementById('screenQ1'),
+        document.getElementById('screenQ2'),
+        document.getElementById('screenFinal'),
+        document.getElementById('screenGift')
+      ];
+      const letterCard = document.getElementById('letterCard');
+      const progressPill = document.getElementById('progressPill');
+      const progressText = document.getElementById('progressText');
+      const progressHearts = Array.from(document.querySelectorAll('.progress-heart'));
+
+      function updateProgressUI(stepIndex) {
+        if (stepIndex >= 1 && stepIndex <= 3) {
+          progressPill.classList.remove('is-hidden');
+          progressText.textContent = `${stepIndex} / 3`;
+          progressHearts.forEach((h) => {
+            const hs = parseInt(h.getAttribute('data-step'), 10);
+            h.classList.toggle('is-done', hs < stepIndex);
+            h.classList.toggle('is-active', hs === stepIndex);
+          });
+        } else {
+          progressPill.classList.add('is-hidden');
+        }
+      }
+
+      function canAccessScreen(targetIndex, maxUnlocked = state.maxUnlockedScreen) {
+        return targetIndex >= 0 && targetIndex < screenEls.length && targetIndex <= maxUnlocked;
+      }
+
+      function goToScreen(targetIndex, { forcePreview = false } = {}) {
+        if (state.isTransitioning) return;
+        if (!forcePreview && !canAccessScreen(targetIndex)) {
+          // Strict guard: never allow jumping past locked questions
+          return;
+        }
+        if (targetIndex < 0 || targetIndex >= screenEls.length) return;
+        if (targetIndex === state.currentScreen && !forcePreview) return;
+
+        state.isTransitioning = true;
+        const outgoing = screenEls[state.currentScreen];
+        const incoming = screenEls[targetIndex];
+
+        outgoing.classList.remove('is-visible');
+        outgoing.classList.add('is-exiting');
+
+        setTimeout(() => {
+          outgoing.classList.remove('is-active', 'is-exiting');
+          state.currentScreen = targetIndex;
+          letterCard.classList.toggle('is-wide', targetIndex === 4);
+          updateProgressUI(targetIndex);
+
+          incoming.classList.add('is-active');
+          void incoming.offsetWidth; // Force reflow for smooth transition
+          incoming.classList.add('is-visible');
+
+          // Gentle scroll top on small screens
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          // Keep focus clean on desktop without jarring mobile zoom immediately
+          if (window.innerWidth >= 640) {
+            if (targetIndex === 1) document.getElementById('inputQ1').focus({ preventScroll: true });
+            if (targetIndex === 2) document.getElementById('inputQ2').focus({ preventScroll: true });
+          }
+
+          if (targetIndex === 4) {
+            startGiftRevealSequence();
+          }
+
+          state.isTransitioning = false;
+        }, 420);
+      }
+
+      // Guard browser hash/back navigation so URL manipulation cannot bypass questions
+      function sanitizeHistoryHash() {
+        if (window.location.hash && !window.location.hash.includes('setup')) {
+          try {
+            history.replaceState({ screen: state.currentScreen }, '', window.location.pathname + window.location.search);
+          } catch (_) {}
+        }
+      }
+      window.addEventListener('hashchange', sanitizeHistoryHash);
+      window.addEventListener('popstate', () => {
+        if (state.currentScreen > state.maxUnlockedScreen) {
+          goToScreen(state.maxUnlockedScreen);
+        }
+      });
+
+      /* =======================================================================
+         7. SCREEN INTERACTIONS (Welcome -> Q1 -> Q2 -> Final Question)
+         ======================================================================= */
+      const btnReady = document.getElementById('btnReady');
+      btnReady.addEventListener('click', () => {
+        playChime('soft');
+        emitSparkleBurst(btnReady, 16, false);
+        state.maxUnlockedScreen = Math.max(state.maxUnlockedScreen, 1);
+        goToScreen(1);
+      });
+
+      // Sound toggle button
+      const soundToggle = document.getElementById('soundToggle');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      soundToggle.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundIconOn.classList.toggle('hidden', !state.soundEnabled);
+        soundIconOff.classList.toggle('hidden', state.soundEnabled);
+        if (state.soundEnabled) playChime('soft');
+      });
+
+      // Question validation helper
+      function bindMemoryQuestion({ formId, inputId, feedbackId, submitBtnId, expected, emptyMsg, wrongMsg, successMsg, nextStep }) {
+        const form = document.getElementById(formId);
+        const input = document.getElementById(inputId);
+        const feedback = document.getElementById(feedbackId);
+        const submitBtn = document.getElementById(submitBtnId);
+        let advancing = false;
+
+        input.addEventListener('input', () => {
+          input.classList.remove('is-error');
+          if (!advancing && feedback.textContent) {
+            feedback.textContent = '';
+          }
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (advancing) return;
+
+          const val = input.value.trim();
+          if (!val) {
+            playChime('boop');
+            input.classList.add('is-error');
+            feedback.classList.remove('is-success');
+            feedback.textContent = emptyMsg;
+            letterCard.classList.remove('shake-card');
+            void letterCard.offsetWidth;
+            letterCard.classList.add('shake-card');
+            input.focus();
+            return;
+          }
+
+          if (matchesExpectedDate(val, expected)) {
+            advancing = true;
+            playChime('success');
+            input.classList.remove('is-error');
+            input.classList.add('is-success');
+            input.blur();
+            feedback.classList.add('is-success');
+            feedback.textContent = successMsg;
+            emitSparkleBurst(submitBtn, 24, false);
+            state.maxUnlockedScreen = Math.max(state.maxUnlockedScreen, nextStep);
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+              goToScreen(nextStep);
+              // Reset advancing flag in case she replays later
+              setTimeout(() => {
+                advancing = false;
+                submitBtn.disabled = false;
+              }, 800);
+            }, 900);
+          } else {
+            playChime('boop');
+            input.classList.add('is-error');
+            feedback.classList.remove('is-success');
+            feedback.textContent = wrongMsg;
+            letterCard.classList.remove('shake-card');
+            void letterCard.offsetWidth;
+            letterCard.classList.add('shake-card');
+            input.select();
+          }
+        });
+      }
+
+      bindMemoryQuestion({
+        formId: 'formQ1',
+        inputId: 'inputQ1',
+        feedbackId: 'feedbackQ1',
+        submitBtnId: 'btnSubmitQ1',
+        expected: SURPRISE_CONFIG.q1Expected,
+        emptyMsg: 'Please type a date first, my love ❤️',
+        wrongMsg: 'Hmm... think again, my love ❤️',
+        successMsg: 'Yes!! You remembered our best day 💕✨',
+        nextStep: 2
+      });
+
+      bindMemoryQuestion({
+        formId: 'formQ2',
+        inputId: 'inputQ2',
+        feedbackId: 'feedbackQ2',
+        submitBtnId: 'btnSubmitQ2',
+        expected: SURPRISE_CONFIG.q2Expected,
+        emptyMsg: "Don't leave it blank, sweetheart 💗",
+        wrongMsg: 'Not quite, beautiful... try again 🥺',
+        successMsg: 'My heart... you really remember everything ❤️',
+        nextStep: 3
+      });
+
+      // Screen 4: Playful Final Question (YES grows safely, NO shrinks & disappears after 5 clicks)
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const noMessage = document.getElementById('noMessage');
+      const onlyYesMessage = document.getElementById('onlyYesMessage');
+
+      const yesSizeSteps = [
+        { padY: 14, padX: 36, font: 1.0 },
+        { padY: 15, padX: 38, font: 1.08 },
+        { padY: 17, padX: 42, font: 1.15 },
+        { padY: 18, padX: 46, font: 1.22 },
+        { padY: 20, padX: 50, font: 1.28 },
+        { padY: 21, padX: 56, font: 1.34 }
+      ];
+      const noScaleSteps = [1, 0.85, 0.72, 0.58, 0.44, 0];
+
+      function applyYesNoScale() {
+        const idx = Math.min(state.noClickCount, 5);
+        const ys = yesSizeSteps[idx];
+        btnYes.style.padding = `${ys.padY}px ${ys.padX}px`;
+        btnYes.style.fontSize = `min(${ys.font}rem, 6.2vw)`;
+        btnYes.style.maxWidth = '100%';
+
+        if (idx < 5) {
+          btnNo.style.display = 'inline-flex';
+          btnNo.classList.remove('is-gone');
+          btnNo.style.transform = `scale(${noScaleSteps[idx]})`;
+          btnNo.style.opacity = String(Math.max(0.45, 1 - idx * 0.14));
+        } else {
+          btnNo.classList.add('is-gone');
+          setTimeout(() => {
+            if (state.noClickCount >= 5) btnNo.style.display = 'none';
+          }, 360);
+        }
+      }
+
+      btnNo.addEventListener('click', () => {
+        if (state.noClickCount >= 5) return;
+        playChime('boop');
+        state.noClickCount += 1;
+
+        const msgIdx = Math.min(state.noClickCount - 1, SURPRISE_CONFIG.noMessages.length - 1);
+        noMessage.textContent = SURPRISE_CONFIG.noMessages[msgIdx];
+
+        if (state.noClickCount >= 5) {
+          onlyYesMessage.textContent = SURPRISE_CONFIG.onlyYesLine;
+          onlyYesMessage.classList.remove('hidden');
+          emitSparkleBurst(btnYes, 14, false);
+        }
+
+        applyYesNoScale();
+      });
+
+      btnYes.addEventListener('click', () => {
+        playChime('gift');
+        emitSparkleBurst(btnYes, 38, true);
+        setTimeout(() => emitSparkleBurst(letterCard, 26, true), 260);
+        state.maxUnlockedScreen = 4;
+        goToScreen(4);
+      });
+
+      /* =======================================================================
+         8. SCREEN 5: CINEMATIC GIFT REVEAL & INDEPENDENT VIDEO PLAYER
+         ======================================================================= */
+      function parseEmbedUrl(url) {
+        if (!url) return null;
+        const trimmed = url.trim();
+        // YouTube (watch, youtu.be, shorts, live, embed)
+        const ytMatch = trimmed.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        if (ytMatch) {
+          return {
+            kind: 'iframe',
+            src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0&playsinline=1`
+          };
+        }
+        // Vimeo (supports unlisted hash links: vimeo.com/ID/HASH)
+        const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);
+        if (vimeoMatch) {
+          const hashParam = vimeoMatch[2] ? `&h=${vimeoMatch[2]}` : '';
+          return {
+            kind: 'iframe',
+            src: `https://player.vimeo.com/video/${vimeoMatch[1]}?title=0&byline=0&portrait=0${hashParam}`
+          };
+        }
+        // Google Drive share link -> embedded preview
+        const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+        if (driveMatch) {
+          return {
+            kind: 'iframe',
+            src: `https://drive.google.com/file/d/${driveMatch[1]}/preview`
+          };
+        }
+        // Dropbox share link -> direct playable MP4 stream
+        if (/dropbox\.com\//i.test(trimmed)) {
+          const rawUrl = trimmed.replace(/[?&]dl=0/i, (m) => m[0] + 'raw=1');
+          return {
+            kind: 'video',
+            src: rawUrl.includes('raw=1') ? rawUrl : (rawUrl + (rawUrl.includes('?') ? '&' : '?') + 'raw=1')
+          };
+        }
+        // Direct video file URL (Cloudinary, Cloudflare R2, local ./assets/video/surprise.mp4)
+        return { kind: 'video', src: trimmed };
+      }
+
+      function renderVideoPlaceholder(container) {
+        container.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'video-placeholder';
+        box.innerHTML = `
+          <div class="w-14 h-14 rounded-full flex items-center justify-center mb-4" style="background: rgba(233,78,128,0.16); border: 1px solid rgba(242,207,168,0.38);">
+            <svg class="w-6 h-6 text-[#ff8cb4]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <p class="font-serif text-xl sm:text-2xl text-[#fff2f6] mb-1.5">Gift video coming soon</p>
+          <p class="text-xs sm:text-sm text-[#ead0da]/72 max-w-[290px] leading-relaxed">
+            A special film is being crafted just for this frame. Check back once it is added ✨
+          </p>
+        `;
+        container.appendChild(box);
+      }
+
+      function mountGiftVideo() {
+        const frame = document.getElementById('videoFrame');
+        frame.innerHTML = '';
+
+        const chosenUrl =
+          (state.previewVideoOverride && state.previewVideoOverride.trim()) ||
+          (VIDEO_CONFIG.externalUrl && VIDEO_CONFIG.externalUrl.trim()) ||
+          VIDEO_CONFIG.localPath;
+
+        if (!chosenUrl) {
+          renderVideoPlaceholder(frame);
+          return;
+        }
+
+        const parsed = parseEmbedUrl(chosenUrl);
+        if (!parsed) {
+          renderVideoPlaceholder(frame);
+          return;
+        }
+
+        if (parsed.kind === 'iframe') {
+          const iframe = document.createElement('iframe');
+          iframe.src = parsed.src;
+          iframe.title = VIDEO_CONFIG.title || 'Surprise Gift Video';
+          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+          iframe.allowFullscreen = true;
+          iframe.setAttribute('loading', 'lazy');
+          frame.appendChild(iframe);
+          return;
+        }
+
+        const video = document.createElement('video');
+        video.src = parsed.src;
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        video.preload = 'metadata';
+        if (VIDEO_CONFIG.posterUrl) video.poster = VIDEO_CONFIG.posterUrl;
+        video.setAttribute('aria-label', VIDEO_CONFIG.title || 'Surprise Gift Video');
+
+        let failed = false;
+        const showFallback = () => {
+          if (failed) return;
+          failed = true;
+          renderVideoPlaceholder(frame);
+        };
+
+        video.addEventListener('error', showFallback);
+        frame.appendChild(video);
+
+        // Quick safeguard: if local file doesn't exist and network reports empty source
+        setTimeout(() => {
+          if (!failed && video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+            showFallback();
+          }
+        }, 1400);
+      }
+
+      function startGiftRevealSequence() {
+        const videoStage = document.getElementById('videoStage');
+        videoStage.classList.remove('is-active', 'is-visible');
+        if (state.giftRevealTimer) clearTimeout(state.giftRevealTimer);
+
+        emitSparkleBurst(document.getElementById('revealInterlude'), 28, true);
+
+        // Short cinematic pause before unveiling the video player smoothly
+        state.giftRevealTimer = setTimeout(() => {
+          mountGiftVideo();
+          videoStage.classList.add('is-active');
+          void videoStage.offsetWidth;
+          videoStage.classList.add('is-visible');
+        }, 2100);
+      }
+
+      // Replay from beginning (clears inputs & resets NO progression)
+      document.getElementById('btnReplay').addEventListener('click', () => {
+        if (state.giftRevealTimer) clearTimeout(state.giftRevealTimer);
+        state.noClickCount = 0;
+        noMessage.textContent = '';
+        onlyYesMessage.textContent = '';
+        onlyYesMessage.classList.add('hidden');
+        applyYesNoScale();
+
+        document.getElementById('inputQ1').value = '';
+        document.getElementById('inputQ2').value = '';
+        document.getElementById('inputQ1').classList.remove('is-success', 'is-error');
+        document.getElementById('inputQ2').classList.remove('is-success', 'is-error');
+        document.getElementById('feedbackQ1').textContent = '';
+        document.getElementById('feedbackQ2').textContent = '';
+
+        state.maxUnlockedScreen = 0;
+        goToScreen(0);
+      });
+
+      /* =======================================================================
+         9. CREATOR STUDIO: QR GENERATOR, 4-CORNER SPLIT, TESTS & VIDEO PREVIEW
+         ======================================================================= */
+      const studioBackdrop = document.getElementById('studioBackdrop');
+      const openStudioBtn = document.getElementById('openStudioBtn');
+      const closeStudioBtn = document.getElementById('closeStudioBtn');
+
+      function openStudio() {
+        studioBackdrop.classList.add('is-open');
+        initQrWorkbench();
+        updateVideoStatusBadge();
+        runAutomatedTests();
+        renderManualChecklist();
+      }
+
+      function closeStudio() {
+        studioBackdrop.classList.remove('is-open');
+      }
+
+      openStudioBtn.addEventListener('click', openStudio);
+      closeStudioBtn.addEventListener('click', closeStudio);
+      studioBackdrop.addEventListener('click', (e) => {
+        if (e.target === studioBackdrop) closeStudio();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && studioBackdrop.classList.contains('is-open')) closeStudio();
+        if (e.shiftKey && e.key.toLowerCase() === 's' && document.activeElement.tagName !== 'INPUT') {
+          openStudio();
+        }
+      });
+
+      // Tabs
+      document.querySelectorAll('.studio-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          document.querySelectorAll('.studio-tab').forEach((t) => t.classList.toggle('is-active', t === tab));
+          document.querySelectorAll('.studio-pane').forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-pane') === target));
+        });
+      });
+
+      // QR Matrix Utilities
+      function getDefaultDeployUrl() {
+        const u = new URL(window.location.href);
+        u.searchParams.delete('setup');
+        u.hash = '';
+        return u.toString();
+      }
+
+      function drawQrFull(canvas, qr, totalSizePx, quietModules = 4) {
+        const n = qr.getModuleCount();
+        const totalModules = n + quietModules * 2;
+        const scale = Math.max(1, Math.floor(totalSizePx / totalModules));
+        const actualSize = totalModules * scale;
+
+        canvas.width = actualSize;
+        canvas.height = actualSize;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, actualSize, actualSize);
+        ctx.fillStyle = '#000000';
+
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect((c + quietModules) * scale, (r + quietModules) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      function buildQrSvgString(qr, quietModules = 4, pixelSize = 1024) {
+        const n = qr.getModuleCount();
+        const total = n + quietModules * 2;
+        const rects = [];
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (qr.isDark(r, c)) {
+              rects.push(`<rect x="${c + quietModules}" y="${r + quietModules}" width="1" height="1"/>`);
+            }
+          }
+        }
+        return [
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${pixelSize}" height="${pixelSize}" shape-rendering="crispEdges">`,
+          `<rect width="${total}" height="${total}" fill="#ffffff"/>`,
+          `<g fill="#000000">${rects.join('')}</g>`,
+          `</svg>`
+        ].join('');
+      }
+
+      // Splits QR matrix on EXACT integer module boundaries with outer quiet zone preserved!
+      // When the 4 inner edges butt together (0 mm gap), it reconstructs the exact full QR matrix.
+      function drawQrQuadrant(canvas, qr, quadrant, scalePerModule = 24, quietModules = 4) {
+        const n = qr.getModuleCount();
+        const total = n + quietModules * 2;
+        const halfLeft = Math.floor(total / 2);
+        const halfTop = Math.floor(total / 2);
+
+        const colStart = quadrant === 'TL' || quadrant === 'BL' ? 0 : halfLeft;
+        const colEnd = quadrant === 'TL' || quadrant === 'BL' ? halfLeft : total;
+        const rowStart = quadrant === 'TL' || quadrant === 'TR' ? 0 : halfTop;
+        const rowEnd = quadrant === 'TL' || quadrant === 'TR' ? halfTop : total;
+
+        const wMods = colEnd - colStart;
+        const hMods = rowEnd - rowStart;
+
+        canvas.width = wMods * scalePerModule;
+        canvas.height = hMods * scalePerModule;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000000';
+
+        for (let tr = rowStart; tr < rowEnd; tr++) {
+          for (let tc = colStart; tc < colEnd; tc++) {
+            const mr = tr - quietModules;
+            const mc = tc - quietModules;
+            if (mr >= 0 && mr < n && mc >= 0 && mc < n && qr.isDark(mr, mc)) {
+              ctx.fillRect((tc - colStart) * scalePerModule, (tr - rowStart) * scalePerModule, scalePerModule, scalePerModule);
+            }
+          }
+        }
+
+        return { wMods, hMods, total, halfLeft, halfTop };
+      }
+
+      function generateAndRenderQr() {
+        const notice = document.getElementById('qrOfflineNotice');
+        const urlInput = document.getElementById('qrUrlInput');
+        const warn = document.getElementById('qrUrlWarning');
+        const ecc = document.getElementById('qrEccSelect').value || 'H';
+
+        if (typeof window.qrcode !== 'function') {
+          notice.classList.remove('hidden');
+          return;
+        }
+        notice.classList.add('hidden');
+
+        const url = urlInput.value.trim();
+        if (!url) {
+          warn.textContent = 'Enter your website URL above first.';
+          warn.classList.remove('hidden');
+          return;
+        }
+
+        if (/^(file:|http:\/\/localhost|http:\/\/127\.0\.0\.1)/i.test(url)) {
+          warn.textContent = 'Heads up: This is a local address. She cannot open it from her phone unless deployed! Deploy first (Netlify Drop / GitHub Pages / Vercel) and paste the public https:// link here before printing.';
+          warn.classList.remove('hidden');
+        } else {
+          warn.classList.add('hidden');
+        }
+
+        try {
+          const qr = window.qrcode(0, ecc);
+          qr.addData(url);
+          qr.make();
+          state.qrInstance = qr;
+          state.qrLastUrl = url;
+
+          const n = qr.getModuleCount();
+          document.getElementById('qrMatrixMeta').textContent = `${n}×${n} modules · ECC ${ecc} · 4-module white quiet zone`;
+          document.getElementById('printSheetUrl').textContent = url;
+
+          // Preview full QR
+          drawQrFull(document.getElementById('qrFullCanvas'), qr, 520, 4);
+          // Print reference full QR
+          drawQrFull(document.getElementById('printFullRef'), qr, 640, 4);
+
+          // Split preview quadrants (exact integer module proportions — zero stretching!)
+          const qTL = drawQrQuadrant(document.getElementById('quadCanvasTL'), qr, 'TL', 16, 4);
+          drawQrQuadrant(document.getElementById('quadCanvasTR'), qr, 'TR', 16, 4);
+          drawQrQuadrant(document.getElementById('quadCanvasBL'), qr, 'BL', 16, 4);
+          drawQrQuadrant(document.getElementById('quadCanvasBR'), qr, 'BR', 16, 4);
+
+          const stage = document.getElementById('splitAssemblyStage');
+          stage.style.gridTemplateColumns = `${qTL.halfLeft}fr ${qTL.total - qTL.halfLeft}fr`;
+          stage.style.gridTemplateRows = `${qTL.halfTop}fr ${qTL.total - qTL.halfTop}fr`;
+
+          // Print-sheet quadrants (exact 1:1 physical millimeters per module)
+          // Target ~88mm total assembled width so every printed corner piece is comfortable to cut & scan
+          const mmPerModule = Math.min(2.4, Math.max(1.5, 88 / qTL.total));
+          const printEntries = [
+            { id: 'printQuadTL', quad: 'TL' },
+            { id: 'printQuadTR', quad: 'TR' },
+            { id: 'printQuadBL', quad: 'BL' },
+            { id: 'printQuadBR', quad: 'BR' }
+          ];
+          printEntries.forEach(({ id, quad }) => {
+            const el = document.getElementById(id);
+            const info = drawQrQuadrant(el, qr, quad, 26, 4);
+            el.style.width = `${(info.wMods * mmPerModule).toFixed(2)}mm`;
+            el.style.height = `${(info.hMods * mmPerModule).toFixed(2)}mm`;
+          });
+        } catch (err) {
+          warn.textContent = `Could not generate QR: ${err.message}`;
+          warn.classList.remove('hidden');
+        }
+      }
+
+      let qrInitialized = false;
+      function initQrWorkbench() {
+        const urlInput = document.getElementById('qrUrlInput');
+        if (!qrInitialized) {
+          urlInput.value = getDefaultDeployUrl();
+          qrInitialized = true;
+        }
+        generateAndRenderQr();
+      }
+
+      document.getElementById('btnGenerateQr').addEventListener('click', generateAndRenderQr);
+      document.getElementById('qrEccSelect').addEventListener('change', generateAndRenderQr);
+
+      // Assembly Slider
+      document.getElementById('splitGapSlider').addEventListener('input', (e) => {
+        const gap = parseInt(e.target.value, 10);
+        const stage = document.getElementById('splitAssemblyStage');
+        stage.style.gap = gap + 'px';
+        stage.style.setProperty('--badge-opacity', gap <= 2 ? '0' : '1');
+      });
+
+      function triggerDownload(dataUrl, filename) {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      document.getElementById('btnDownloadFullPng').addEventListener('click', () => {
+        if (!state.qrInstance) return;
+        const off = document.createElement('canvas');
+        drawQrFull(off, state.qrInstance, 2048, 4);
+        triggerDownload(off.toDataURL('image/png'), 'romantic-surprise-qr-full.png');
+      });
+
+      document.getElementById('btnDownloadFullSvg').addEventListener('click', () => {
+        if (!state.qrInstance) return;
+        const svgStr = buildQrSvgString(state.qrInstance, 4, 1024);
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url, 'romantic-surprise-qr-full.svg');
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      ['TL', 'TR', 'BL', 'BR'].forEach((quad, idx) => {
+        document.getElementById(`btnDlQuad${quad}`).addEventListener('click', () => {
+          if (!state.qrInstance) return;
+          const off = document.createElement('canvas');
+          drawQrQuadrant(off, state.qrInstance, quad, 40, 4);
+          triggerDownload(off.toDataURL('image/png'), `qr-corner-${idx + 1}-${quad}.png`);
+        });
+      });
+
+      document.getElementById('btnPrintSheet').addEventListener('click', () => {
+        if (!state.qrInstance) generateAndRenderQr();
+        window.print();
+      });
+
+      // Video Tester Controls inside Creator Studio
+      function updateVideoStatusBadge() {
+        const badge = document.getElementById('videoStatusBadge');
+        if (state.previewVideoOverride) {
+          badge.textContent = `Preview override active: ${state.previewVideoOverride.startsWith('blob:') ? 'Local selected video file' : state.previewVideoOverride}`;
+        } else if (VIDEO_CONFIG.externalUrl) {
+          badge.textContent = `Configured externalUrl: ${VIDEO_CONFIG.externalUrl}`;
+        } else {
+          badge.textContent = `Default localPath: ${VIDEO_CONFIG.localPath} (falls back cleanly if missing)`;
+        }
+      }
+
+      document.getElementById('testLocalVideoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (state.previewVideoObjectUrl) URL.revokeObjectURL(state.previewVideoObjectUrl);
+        state.previewVideoObjectUrl = URL.createObjectURL(file);
+        state.previewVideoOverride = state.previewVideoObjectUrl;
+        updateVideoStatusBadge();
+      });
+
+      document.getElementById('btnPreviewExternalVideo').addEventListener('click', () => {
+        const val = document.getElementById('testExternalVideoInput').value.trim();
+        if (!val) return;
+        state.previewVideoOverride = val;
+        updateVideoStatusBadge();
+      });
+
+      document.getElementById('btnClearPreviewVideo').addEventListener('click', () => {
+        if (state.previewVideoObjectUrl) URL.revokeObjectURL(state.previewVideoObjectUrl);
+        state.previewVideoObjectUrl = null;
+        state.previewVideoOverride = null;
+        document.getElementById('testExternalVideoInput').value = '';
+        document.getElementById('testLocalVideoInput').value = '';
+        updateVideoStatusBadge();
+      });
+
+      document.getElementById('btnJumpGiftPreview').addEventListener('click', () => {
+        closeStudio();
+        goToScreen(4, { forcePreview: true });
+      });
+
+      // Automated In-Browser Unit Tests (Date Normalization & Rejection)
+      function runAutomatedTests() {
+        const cases = [
+          { label: 'Q1: "8 May 2026"', pass: matchesExpectedDate('8 May 2026', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1: "08 May 2026"', pass: matchesExpectedDate('08 May 2026', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1: "8/5/2026"', pass: matchesExpectedDate('8/5/2026', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1: "08-05-2026"', pass: matchesExpectedDate('08-05-2026', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1: "2026-05-08" (ISO)', pass: matchesExpectedDate('2026-05-08', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1: "May 8th, 2026"', pass: matchesExpectedDate('May 8th, 2026', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1: "8May2026" (compact)', pass: matchesExpectedDate('8May2026', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1: "08.05.2026." (dot)', pass: matchesExpectedDate('08.05.2026.', SURPRISE_CONFIG.q1Expected) === true },
+          { label: 'Q1 rejects "" (empty)', pass: matchesExpectedDate('', SURPRISE_CONFIG.q1Expected) === false },
+          { label: 'Q1 rejects "9 May 2026"', pass: matchesExpectedDate('9 May 2026', SURPRISE_CONFIG.q1Expected) === false },
+          { label: 'Q1 rejects "5/8/2026" (Aug 5)', pass: matchesExpectedDate('5/8/2026', SURPRISE_CONFIG.q1Expected) === false },
+          { label: 'Q2: "10 October 2023"', pass: matchesExpectedDate('10 October 2023', SURPRISE_CONFIG.q2Expected) === true },
+          { label: 'Q2: "10 Oct 2023"', pass: matchesExpectedDate('10 Oct 2023', SURPRISE_CONFIG.q2Expected) === true },
+          { label: 'Q2: "10/10/2023"', pass: matchesExpectedDate('10/10/2023', SURPRISE_CONFIG.q2Expected) === true },
+          { label: 'Q2: "10-10-2023"', pass: matchesExpectedDate('10-10-2023', SURPRISE_CONFIG.q2Expected) === true },
+          { label: 'Q2: "2023-10-10" (ISO)', pass: matchesExpectedDate('2023-10-10', SURPRISE_CONFIG.q2Expected) === true },
+          { label: 'Q2 rejects "11 October 2023"', pass: matchesExpectedDate('11 October 2023', SURPRISE_CONFIG.q2Expected) === false },
+          { label: 'Guard blocks jump 0 → 4 (gift)', pass: canAccessScreen(4, 0) === false },
+          { label: 'Guard blocks jump 1 → 3 (final)', pass: canAccessScreen(3, 1) === false },
+          { label: 'Guard allows unlocked 0 → 1', pass: canAccessScreen(1, 1) === true },
+          { label: 'Video: YouTube Unlisted URL', pass: (parseEmbedUrl('https://youtu.be/dQw4w9WgXcQ') || {}).src === 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&playsinline=1' },
+          { label: 'Video: Google Drive share URL', pass: (parseEmbedUrl('https://drive.google.com/file/d/1AbCdEfGhIjKl/view?usp=sharing') || {}).src === 'https://drive.google.com/file/d/1AbCdEfGhIjKl/preview' },
+          { label: 'Video: Dropbox share -> raw MP4', pass: (parseEmbedUrl('https://www.dropbox.com/s/abc/gift.mp4?dl=0') || {}).src === 'https://www.dropbox.com/s/abc/gift.mp4?raw=1' },
+          { label: 'Video: Vimeo unlisted hash URL', pass: (parseEmbedUrl('https://vimeo.com/123456789/abcdef12') || {}).src === 'https://player.vimeo.com/video/123456789?title=0&byline=0&portrait=0&h=abcdef12' }
+        ];
+
+        const container = document.getElementById('automatedTestResults');
+        const passedCount = cases.filter((c) => c.pass).length;
+        container.innerHTML =
+          `<div class="text-[11px] pb-2 mb-2 border-b border-white/10 ${passedCount === cases.length ? 'text-emerald-300' : 'text-rose-300'}">` +
+          `${passedCount} / ${cases.length} automated assertions passed live` +
+          `</div>` +
+          cases.map((c) =>
+            `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg ${c.pass ? 'bg-emerald-950/35 text-emerald-200' : 'bg-rose-950/50 text-rose-200'}">` +
+            `<span>${c.label}</span><span>${c.pass ? 'PASS' : 'FAIL'}</span></div>`
+          ).join('');
+      }
+      document.getElementById('btnRunTests').addEventListener('click', runAutomatedTests);
+
+      // Persistent Manual Verification Checklist
+      const CHECKLIST_ITEMS = [
+        'Deployed live to Netlify Drop / GitHub Pages / Vercel (HTTPS)',
+        'Tested full flow on Android mobile browser (Chrome)',
+        'Tested full flow on iPhone / Safari mobile browser',
+        'Verified NO button shrinks 5× and disappears without overflow',
+        'Verified missing video shows clean keepsake frame (no crash)',
+        'Added real video and tested playback + audio controls',
+        'Generated QR with live HTTPS URL (not localhost)',
+        'Printed 4-corner sheet at 100% scale on matte paper',
+        'Scanned assembled physical letter with 2 different phones',
+        'Verified site loads 24/7 with developer laptop switched off'
+      ];
+
+      function renderManualChecklist() {
+        const container = document.getElementById('manualChecklist');
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('romantic_qr_checks_v1') || '{}'); } catch (_) {}
+
+        container.innerHTML = '';
+        CHECKLIST_ITEMS.forEach((label, idx) => {
+          const id = `chk_${idx}`;
+          const row = document.createElement('label');
+          row.className = 'flex items-start gap-2.5 cursor-pointer select-none';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(saved[id]);
+          cb.className = 'mt-0.5 accent-[#e94e80] shrink-0';
+          cb.addEventListener('change', () => {
+            saved[id] = cb.checked;
+            try { localStorage.setItem('romantic_qr_checks_v1', JSON.stringify(saved)); } catch (_) {}
+          });
+          const span = document.createElement('span');
+          span.textContent = label;
+          row.appendChild(cb);
+          row.appendChild(span);
+          container.appendChild(row);
+        });
+      }
+
+      /* =======================================================================
+         10. INITIALIZE EXPERIENCE
+         ======================================================================= */
+      initStarfield();
+      initFloatingHearts();
+      applyYesNoScale();
+
+      // Auto-open Creator Studio only when explicitly visited with ?setup=1
+      if (new URLSearchParams(window.location.search).get('setup') === '1') {
+        setTimeout(openStudio, 350);
+      }
+    })();
+  </script>
+</body>
+</html>
